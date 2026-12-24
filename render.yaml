@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: user-api-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    rootDir: user-api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /users
+    autoDeploy: true
+    envVars:
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_HOST
+        value: aws-0-eu-central-1.pooler.supabase.com
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        value: postgres
+      - key: DB_USER
+        value: postgres.ogkdvawwlmjmmclxgdvy
+      - key: DB_SSLMODE
+        value: require
